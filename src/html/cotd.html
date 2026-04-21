@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+
+    <head>
+        <title>Cat of the Day</title>
+        <html lang="en"></html>
+        <link rel="stylesheet" href="../Styles/Style.css">
+        <link rel="icon" type="image/x-icon" href="../img/favicon.ico">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+
+    <body data-page-title="Cat of the Day">
+
+        <div id="header-placeholder"></div>
+
+        <div id="nav-placeholder"></div>
+
+        <div class="maincontent">
+
+            <aside>
+                <img id="catImage" alt="Cat of the Day"/>
+            </aside>
+
+            <article class>
+                <h2 id="catName"></h2>
+                <p id="catDescription"></p>
+
+                <div class="statsBox">
+                    <div class="stat">
+                        <p>Affection
+                            <i class="fa-regular fa-heart"></i>
+                        </p>
+                        <div id="affectionBar" class="rating"></div>
+                    </div>
+
+                    <div class="stat">
+                        <p>Intelligence
+                            <i class="fa-regular fa-lightbulb"></i>
+                        </p>
+                        <div id="intelligenceBar" class="rating"></div>
+                    </div>
+
+                    <div class="stat">
+                        <p>Energy Level
+                            <i class="fa-solid fa-battery-quarter"></i>
+                        </p>
+                        <div id="energyBar" class="rating"></div>
+                    </div>
+
+                    <div class="stat">
+                        <p>Vocalisation
+                            <i class="fa-regular fa-comment"></i>
+                        </p>
+                        <div id="vocalisationBar" class="rating"></div>
+                    </div>
+
+                    <div class="stat">
+                        <p>Stranger Friendly
+                            <i class="fa-solid fa-person-circle-question"></i>
+                        </p>
+                        <div id="strangerBar" class="rating"></div>
+                    </div>
+
+                    <div class="stat">
+                        <p>Dog Friendly
+                            <i class="fa-solid fa-dog"></i>
+                        </p>
+                        <div id="dogBar" class="rating"></div>
+                    </div>
+                </div>
+
+            </article>
+        </div>
+        
+        <div id="footer-placeholder"></div>
+
+        <script src="../Scripts/CatOfTheDay.js"></script>
+        <script src="../Scripts/LayoutLoader.js"></script>
+    </body>
+
+</html>
