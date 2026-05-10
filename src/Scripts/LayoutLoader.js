@@ -44,7 +44,9 @@ const observer = new IntersectionObserver(
   ([entry]) => {
     if (!entry.isIntersecting) {
       nav.classList.add("is-sticky");
-    } else {
+    } 
+    else 
+    {
       nav.classList.remove("is-sticky");
     }
   },

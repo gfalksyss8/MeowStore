@@ -9,4 +9,5 @@ fetch(url)
         if (!banner || !data[0]) return;
 
         banner.style.backgroundImage = `url(${data[0].url})`;
-    });
+    }
+);

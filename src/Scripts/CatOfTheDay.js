@@ -12,9 +12,11 @@ const savedCat = localStorage.getItem("cotdData");
 
 // Check if saved date is same as current
 if (savedDate === today && savedCat) {
-    displayCat(JSON.parse(savedCat));
+  displayCat(JSON.parse(savedCat));
 }
-else {
+
+else 
+{
   fetch(url, {
     headers: {
       'x-api-key': api_key
@@ -34,11 +36,10 @@ else {
     })
     .then(response => response.json())
     .then(data => {
+      localStorage.setItem("cotdDate", today);
+      localStorage.setItem("cotdData", JSON.stringify(data));
 
-        localStorage.setItem("cotdDate", today);
-        localStorage.setItem("cotdData", JSON.stringify(data));
-
-        displayCat(data);
+      displayCat(data);
     })
   .catch(error => console.log(error));
 }
@@ -52,45 +53,45 @@ function displayCat(data) {
 
     if (breed) {
 
-        document.getElementById("catName").innerText = breed.name;
+      document.getElementById("catName").innerText = breed.name;
 
-        document.getElementById("catDescription").innerText =
-            breed.description;
+      document.getElementById("catDescription").innerText =
+        breed.description;
 
-        document.getElementById("catNav").href =
-            `breed.html?id=${breed.id}`;
+      document.getElementById("catNav").href =
+        `breed.html?id=${breed.id}`;
 
-        renderRating("affectionBar", breed.affection_level);
-        renderRating("intelligenceBar", breed.intelligence);
-        renderRating("energyBar", breed.energy_level);
-        renderRating("vocalisationBar", breed.vocalisation);
-        renderRating("strangerBar", breed.stranger_friendly);
-        renderRating("dogBar", breed.dog_friendly);
+      renderRating("affectionBar", breed.affection_level);
+      renderRating("intelligenceBar", breed.intelligence);
+      renderRating("energyBar", breed.energy_level);
+      renderRating("vocalisationBar", breed.vocalisation);
+      renderRating("strangerBar", breed.stranger_friendly);
+      renderRating("dogBar", breed.dog_friendly);
     }
 }
 
 // Create container and create blocks inside for rating
 function renderRating(containerId, value) {
-    const container = document.getElementById(containerId);
-    container.innerHTML = "";
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
 
-    const color = getRatingColor(value);
+  const color = getRatingColor(value);
 
-    for (let i = 0; i < 5; i++) {
-        const block = document.createElement("div");
-        block.classList.add("rating-block");
+  for (let i = 0; i < 5; i++) {
+    const block = document.createElement("div");
+    block.classList.add("rating-block");
 
-        if (i < value) {
-            block.classList.add("filled", color);
-        }
-
-        container.appendChild(block);
+    if (i < value) {
+      block.classList.add("filled", color);
     }
+
+    container.appendChild(block);
+  }
 }
 
 // Decides rating bar color
 function getRatingColor(value) {
-    if (value <= 1) return "red";
-    if (value <= 3) return "yellow";
-    return "green";
+  if (value <= 1) return "red";
+  if (value <= 3) return "yellow";
+  return "green";
 }
