@@ -37,7 +37,6 @@ function addToCart(breed) {
 
     if (existing) {
         existing.quantity += 1;
-        existing.price += 500;
     } else {
         cart.push({
             id: breed.id,
