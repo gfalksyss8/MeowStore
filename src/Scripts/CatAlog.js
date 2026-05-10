@@ -1,17 +1,20 @@
 const url = "https://api.thecatapi.com/v1/breeds";
-const api_key= "live_T42Boy2MViIi2batz3T2uCvrBuBmsgmmGDHJ8XPlbMh6fUh99TXnPBvVu7Gxkx84";
+const api_key = "live_T42Boy2MViIi2batz3T2uCvrBuBmsgmmGDHJ8XPlbMh6fUh99TXnPBvVu7Gxkx84";
 
-fetch(url, {
-  headers: {
-    'x-api-key': api_key
-  }
-})
-.then(res => res.json())
-.then(breeds => {
+let currentPage = 1;
+const itemsPerPage = 12;
+let allBreeds = [];
+
+function renderPage(page) {
     const grid = document.getElementById("catGrid");
     grid.innerHTML = "";
 
-    breeds.slice(0, 12).forEach(breed => {
+    const start = (page - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+
+    const pageBreeds = allBreeds.slice(start, end);
+
+    pageBreeds.forEach(breed => {
 
         const imgUrl = breed.reference_image_id
             ? `https://cdn2.thecatapi.com/images/${breed.reference_image_id}.jpg`
@@ -21,18 +24,26 @@ fetch(url, {
         card.classList.add("catCard");
 
         const img = document.createElement("img");
-        img.src = imgUrl;
+        img.src = imgUrl || "../img/cat-solid.png";
+        img.alt = `${breed.name} Cat`;
 
         const info = document.createElement("div");
         info.classList.add("catInfo");
 
-        const title = document.createElement("h3");
+        const title = document.createElement("h2");
         title.innerText = breed.name;
+
+        const origin = document.createElement("p");
+        origin.innerText = breed.origin;
 
         const button = document.createElement("button");
         button.innerText = "View";
+        button.addEventListener("click", () => {
+            window.location.href = `breed.html?id=${breed.id}`;
+        });
 
         info.appendChild(title);
+        info.appendChild(origin);
         info.appendChild(button);
 
         card.appendChild(img);
@@ -40,4 +51,41 @@ fetch(url, {
 
         grid.appendChild(card);
     });
+}
+
+function renderPagination() {
+    const pagination = document.getElementById("pagination");
+    pagination.innerHTML = "";
+
+    const totalPages = Math.ceil(allBreeds.length / itemsPerPage);
+
+    for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement("button");
+        btn.innerText = i;
+
+        if (i === currentPage) {
+            btn.classList.add("active");
+        }
+
+        btn.addEventListener("click", () => {
+            currentPage = i;
+            renderPage(currentPage);
+            renderPagination();
+        });
+
+        pagination.appendChild(btn);
+    }
+}
+
+fetch(url, {
+    headers: {
+        'x-api-key': api_key
+    }
+})
+.then(res => res.json())
+.then(breeds => {
+    allBreeds = breeds;
+
+    renderPage(currentPage);
+    renderPagination();
 });

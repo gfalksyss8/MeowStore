@@ -11,70 +11,76 @@
     </head>
 
     <body data-page-title="Cat of the Day">
+        <div class="page">
+            <header id="header-placeholder"></header>
 
-        <header id="header-placeholder"></header>
+            <nav id="nav-placeholder"></nav>
 
-        <nav id="nav-placeholder"></nav>
+            <section class="maincontent">
 
-        <div class="maincontent">
+                <aside>
+                    <img id="catImage" alt="Cat of the Day"/><br>
 
-            <aside>
-                <img id="catImage" alt="Cat of the Day"/>
-            </aside>
+                    <a id="catNav" href="breed.html?id=abys">
+                        <button class="normalButton">Go to breeds page</button>
+                    </a>
+                </aside>
 
-            <article class>
-                <h2 id="catName"></h2>
-                <p id="catDescription"></p>
+                <article>
+                    <h2 id="catName"></h2>
+                    <p id="catDescription"></p>
 
-                <div class="statsBox">
-                    <div class="stat">
-                        <p>Affection
-                            <i class="fa-regular fa-heart"></i>
-                        </p>
-                        <div id="affectionBar" class="rating"></div>
+                    <div class="statsBox">
+                        <div class="stat">
+                            <p>Affection
+                                <i class="fa-regular fa-heart"></i>
+                            </p>
+                            <div id="affectionBar" class="rating"></div>
+                        </div>
+
+                        <div class="stat">
+                            <p>Intelligence
+                                <i class="fa-regular fa-lightbulb"></i>
+                            </p>
+                            <div id="intelligenceBar" class="rating"></div>
+                        </div>
+
+                        <div class="stat">
+                            <p>Energy Level
+                                <i class="fa-solid fa-battery-quarter"></i>
+                            </p>
+                            <div id="energyBar" class="rating"></div>
+                        </div>
+
+                        <div class="stat">
+                            <p>Vocalisation
+                                <i class="fa-regular fa-comment"></i>
+                            </p>
+                            <div id="vocalisationBar" class="rating"></div>
+                        </div>
+
+                        <div class="stat">
+                            <p>Stranger Friendly
+                                <i class="fa-solid fa-person-circle-question"></i>
+                            </p>
+                            <div id="strangerBar" class="rating"></div>
+                        </div>
+
+                        <div class="stat">
+                            <p>Dog Friendly
+                                <i class="fa-solid fa-dog"></i>
+                            </p>
+                            <div id="dogBar" class="rating"></div>
+                        </div>
                     </div>
 
-                    <div class="stat">
-                        <p>Intelligence
-                            <i class="fa-regular fa-lightbulb"></i>
-                        </p>
-                        <div id="intelligenceBar" class="rating"></div>
-                    </div>
-
-                    <div class="stat">
-                        <p>Energy Level
-                            <i class="fa-solid fa-battery-quarter"></i>
-                        </p>
-                        <div id="energyBar" class="rating"></div>
-                    </div>
-
-                    <div class="stat">
-                        <p>Vocalisation
-                            <i class="fa-regular fa-comment"></i>
-                        </p>
-                        <div id="vocalisationBar" class="rating"></div>
-                    </div>
-
-                    <div class="stat">
-                        <p>Stranger Friendly
-                            <i class="fa-solid fa-person-circle-question"></i>
-                        </p>
-                        <div id="strangerBar" class="rating"></div>
-                    </div>
-
-                    <div class="stat">
-                        <p>Dog Friendly
-                            <i class="fa-solid fa-dog"></i>
-                        </p>
-                        <div id="dogBar" class="rating"></div>
-                    </div>
-                </div>
-
-            </article>
+                </article>
+            </section>
+            
+            <footer id="footer-placeholder"></footer>
         </div>
-        
-        <footer id="footer-placeholder"></footer>
 
+        <script src="../Scripts/Cart.js"></script>
         <script src="../Scripts/CatOfTheDay.js"></script>
         <script src="../Scripts/LayoutLoader.js"></script>
     </body>

@@ -3,9 +3,22 @@ fetch("header.html")
   .then(html => {
     document.getElementById("header-placeholder").innerHTML = html;
 
-    const title = document.body.dataset.pageTitle;
+    const updateTitle = () => {
+      const title = document.body.dataset.pageTitle;
+      const el = document.getElementById("pageTitle");
 
-    document.getElementById("pageTitle").innerText = title;
+      if (el && title) {
+        el.innerText = title;
+        return true;
+      }
+      return false;
+    };
+
+    if (!updateTitle()) {
+      const interval = setInterval(() => {
+        if (updateTitle()) clearInterval(interval);
+      }, 50);
+    }
   });
 
 fetch("footer.html")
@@ -18,6 +31,8 @@ fetch("nav.html")
   .then(res => res.text())
   .then(html => {
     document.getElementById("nav-placeholder").innerHTML = html;
+
+    updateCartCount();
   });
 
 const nav = document.querySelector("nav");

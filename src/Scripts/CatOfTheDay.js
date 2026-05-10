@@ -26,6 +26,7 @@ fetch(url, {
   if (breed) {
     document.getElementById("catName").innerText = breed.name;
     document.getElementById("catDescription").innerText = breed.description;
+    document.getElementById("catNav").href = `breed.html?id=${breed.id}`;
 
     renderRating("affectionBar", breed.affection_level);
     renderRating("intelligenceBar", breed.intelligence);
@@ -37,6 +38,7 @@ fetch(url, {
 })
 .catch(error => console.log(error));
 
+// Create container and create blocks inside for rating
 function renderRating(containerId, value) {
     const container = document.getElementById(containerId);
     container.innerHTML = "";
@@ -55,6 +57,7 @@ function renderRating(containerId, value) {
     }
 }
 
+// Decides rating bar color
 function getRatingColor(value) {
     if (value <= 1) return "red";
     if (value <= 3) return "yellow";
