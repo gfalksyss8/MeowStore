@@ -442,3 +442,18 @@ a:hover {
     border-radius: 10px;
     margin-bottom: 20px;
 }
+
+.searchBar {
+    border-radius: 8xp;
+    padding: 10px 50px;
+    margin: 10px 5;
+    box-sizing:border-box;
+
+    max-width: 300px;
+    display: inline-block;
+    flex-direction: column;
+}
+
+.searchBar input {
+    border: 1px solid #ccc;
+}
