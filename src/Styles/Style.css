@@ -152,7 +152,9 @@ section {
 
 #about-us {
     text-align: center;
-    display: justify;
+    color:beige;
+    margin: 0 auto;
+    padding: 10px;
 }
 
 #catImage {
