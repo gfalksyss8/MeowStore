@@ -257,6 +257,51 @@ a:hover {
     align-items: center;
 }
 
+/* buttons on catCard */
+.buttonRow {
+    display: flex;
+    gap: 10px;
+    margin: 10px;
+}
+
+.buttonRow button {
+    cursor: pointer;
+    border: none;
+    transition: 150ms ease-in;
+}
+
+.buttonRow button:first-child {
+    flex: 1;
+
+    padding: 6px 10px;
+
+    background-color: rgb(48, 60, 51);
+    background-image: linear-gradient(
+        to right,
+        rgba(91, 113, 113, 0.5),
+        rgba(29, 29, 29, 0.5)
+    );
+
+    color: beige;
+}
+
+.cartIconButton {
+    width: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgb(96, 128, 96);
+    color: beige;
+
+    border-radius: 4px;
+}
+
+.buttonRow button:hover {
+    background-color: rgb(132, 132, 160);
+}
+
 /* textbox inside catcard */
 .catInfo {
     width: 100%;
@@ -275,23 +320,6 @@ a:hover {
 .catInfo p {
     margin: 0 0 8px 16px;
     text-align: left;
-}
-
-.catInfo button {
-    display: inline-block;
-    padding: 6px 10px;
-    width:90%;
-    margin:10px;
-    cursor: pointer;
-
-    background-color:rgb(48, 60, 51);
-    background-image: linear-gradient(
-        to right, rgba(91, 113, 113, 0.5), rgba(29, 29, 29, 0.5)
-    );
-    color: beige;
-    border:none;
-
-    transition:150ms ease-in;
 }
 
 .catInfo button:hover {

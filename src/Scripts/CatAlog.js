@@ -36,15 +36,30 @@ function renderPage(page) {
         const origin = document.createElement("p");
         origin.innerText = breed.origin;
 
-        const button = document.createElement("button");
-        button.innerText = "View";
-        button.addEventListener("click", () => {
+        const buttonRow = document.createElement("div");
+        buttonRow.classList.add("buttonRow");
+
+        const viewButton = document.createElement("button");
+        viewButton.innerText = "View";
+
+        viewButton.addEventListener("click", () => {
             window.location.href = `breed.html?id=${breed.id}`;
         });
 
+        const cartButton = document.createElement("button");
+        cartButton.innerHTML = `<i class="fa-solid fa-cart-shopping"></i>`;
+        cartButton.classList.add("cartIconButton");
+
+        cartButton.addEventListener("click", () => {
+            addToCart(breed);
+        });
+
+        buttonRow.appendChild(viewButton);
+        buttonRow.appendChild(cartButton);
+
         info.appendChild(title);
         info.appendChild(origin);
-        info.appendChild(button);
+        info.appendChild(buttonRow);
 
         card.appendChild(img);
         card.appendChild(info);
